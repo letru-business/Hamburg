@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Countdown für Lera in Hamburg</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family:'Baloo 2', cursive; background:#000; color:#fff; }
+    .wrapper { position:relative; height:100vh; overflow:hidden; display:flex; justify-content:center; align-items:center; text-align:center; }
+    .bg-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.4; }
+    .content { position:relative; z-index:2; }
+    h1 { font-size:3rem; color:#ffdb4d; text-shadow:0 0 10px #ff00ea; }
+    .timer { display:flex; gap:20px; justify-content:center; margin-top:20px; }
+    .timer-box { background:rgba(0,0,0,0.5); padding:10px 20px; border-radius:12px; }
+    .timer-number { font-size:2rem; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <video id="catVideo" class="bg-video" autoplay muted loop></video>
+    <div class="content">
+      <h1>Countdown für Lera in Hamburg 🐾</h1>
+      <div class="timer">
+        <div class="timer-box"><div id="days" class="timer-number">0</div>Tage</div>
+        <div class="timer-box"><div id="hours" class="timer-number">0</div>Stunden</div>
+        <div class="timer-box"><div id="minutes" class="timer-number">0</div>Minuten</div>
+        <div class="timer-box"><div id="seconds" class="timer-number">0</div>Sekunden</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const targetDate = new Date("2025-11-29T00:00:00").getTime();
+  const daysEl = document.getElementById("days");
+  const hoursEl = document.getElementById("hours");
+  const minutesEl = document.getElementById("minutes");
+  const secondsEl = document.getElementById("seconds");
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    if (distance <= 0) return;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    daysEl.textContent = days;
+    hoursEl.textContent = String(hours).padStart(2, "0");
+    minutesEl.textContent = String(minutes).padStart(2, "0");
+    secondsEl.textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  const catVideoUrls = [
+    "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.mp4",
+    "https://media.giphy.com/media/mlvseq9yvZhba/giphy.mp4",
+    "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.mp4"
+  ];
+
+  const catVideoEl = document.getElementById("catVideo");
+  let currentCatIndex = 0;
+
+  function setCatVideo(i) {
+    catVideoEl.src = catVideoUrls[i];
+    catVideoEl.load();
+  }
+
+  setCatVideo(currentCatIndex);
+  setInterval(() => {
+    currentCatIndex = (currentCatIndex + 1) % catVideoUrls.length;
+    setCatVideo(currentCatIndex);
+  }, 6000);
+</script>
+</body>
+</html>
